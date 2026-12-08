@@ -255,11 +255,14 @@ every one of them, so those are the limits given here. An agent that
 believed the advertised ones would compact its history about half way too
 early.
 
+M4 is given 1,000,000: that is the context window MiniMax's own model list
+gives it, and its config offers it beside the 400,000 it declares, at
+higher usage. Its output limit is left as the config declares it.
+
 Where the live config gives a model more than one context window
-(`context_window_options`; M4 today: 400,000 by default and 1,000,000 at
-higher usage), every one of them is handed on beside the default, as
-`contextWindowOptions` and `contextWindowOptionHints`, so a host can offer
-the choice. The default itself is left as the config declares it.
+(`context_window_options`), every one of them is handed on beside the
+limit, as `contextWindowOptions` and `contextWindowOptionHints`, so a host
+can offer the choice.
 
 Variants map to what MiniMax Code sends:
 - a level is adaptive thinking at that effort, which becomes

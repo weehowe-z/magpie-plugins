@@ -85,9 +85,9 @@ test("the live list is MiniMax Code's model config", async () => {
   const p = await given(hooks)
   const ms = await hooks.provider.models(p, { auth })
   expect(Object.keys(ms)).toEqual(["MiniMax-M4", "MiniMax-M3", "MiniMax-M2.7", "MiniMax-Image", "MiniMax-H3", "MiniMax-H3-Max", "MiniMax-Hailuo-2.3"])
-  expect(ms["MiniMax-M4"]).toMatchObject({ id: "MiniMax-M4", providerID: "minimax-code", name: "M4", api: { id: "MiniMax-M4", npm: "@ai-sdk/anthropic" }, limit: { context: 400000, output: 128000 } })
-  // the default window stays the declared one, and the windows one can
-  // choose between are kept beside it
+  // M4 is given the 1,000,000 its docs list, not the 400,000 its config declares
+  expect(ms["MiniMax-M4"]).toMatchObject({ id: "MiniMax-M4", providerID: "minimax-code", name: "M4", api: { id: "MiniMax-M4", npm: "@ai-sdk/anthropic" }, limit: { context: 1000000, output: 128000 } })
+  // the windows one can choose between are kept beside it
   expect(ms["MiniMax-M4"].contextWindowOptions).toEqual([400000, 1000000])
   expect(ms["MiniMax-M4"].contextWindowOptionHints).toEqual({ "1000000": "higher_usage" })
   expect(ms["MiniMax-M2.7"].contextWindowOptions).toBeUndefined()
@@ -124,8 +124,10 @@ test("the windows a model can be given are kept as the list gives them", async (
   expect(ms["MiniMax-M2.7"].contextWindowOptions).toBeUndefined()
   expect(ms["MiniMax-M2.7-highspeed"].contextWindowOptions).toBeUndefined()
   expect(ms["MiniMax-M2.7-highspeed"].contextWindowOptionHints).toBeUndefined()
-  // the declared default is left alone: nothing here is raised on its own
-  expect(ms["MiniMax-M4"].limit).toEqual({ context: 400000, output: 128000 })
+  // M4's limit is the documented one; the others keep what the list gave
+  expect(ms["MiniMax-M4"].limit).toEqual({ context: 1000000, output: 128000 })
+  expect(ms["MiniMax-M3"].limit).toEqual({ context: 1048576, output: 524288 })
+  expect(ms["MiniMax-M2.7"].limit).toEqual({ context: 200000, output: 128000 })
 })
 
 test("a list refused with the account is asked again without it", async () => {
